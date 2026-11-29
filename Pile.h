@@ -12,16 +12,21 @@
 // - Knows how to shuffle the cards
 // - Knows how to deal cards to the players and set the remaining card as two piles: draw and discard
 
+
+enum class Color{Blue, Green, Red, Yellow};
+
 class Pile {
     private:
         vector<Card> pile; // a collection of cards that belongs to the deck
     
     public:
-        Pile();
-        void getPile(); // acess the pile
+        Pile(vector<Card> pile);
+        vector<Card> getPile(); // acess the pile
+        string colorToString(Color c);
         void createPile(); // adds cards to pile
+        void printPile();
         void shufflePile(); // shuffle cards every game or when needed
         void dealPile(); // hand out cards to the players at the beggining of the game
 };
 
-#endif;
+#endif

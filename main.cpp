@@ -2,6 +2,7 @@
 #include <string>
 #include "Card.h"
 #include "Hand.h"
+#include "Pile.h"
 #include <string>
 #include <vector>
 using namespace std;
@@ -51,6 +52,16 @@ int main(){
     
     cout << "This is the hand: " << endl;
     myCards.printCurrentCards();
+
+    cout << endl;
+
+
+    cout << "This is the pile: " << endl;
+    vector<Card> f;
+
+    Pile fullPile(f);
+    fullPile.createPile();
+    fullPile.printPile();
 
     // Beginning
     // Player 1 has 7 cards
