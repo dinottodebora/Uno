@@ -2,7 +2,6 @@
 #include <string>
 #include "Player.h"
 #include "Card.h"
-#include "Hand.h"
 
 Player:: Player(string playerName) : name(playerName) {}
 
@@ -10,9 +9,19 @@ string Player:: getName(){
     return name;
 }
 
-int Player:: getcardCount(){
-    return cardCount;
+void Player:: addCard(Card card){
+    hand.push_back(card); //push_back adds an item at the end of the vector
 }
 
-//void draw()
-// void play()
+Card Player:: discardCard(int index) {
+    Card card = hand.at(index);
+    hand.erase(hand.begin() + index );
+    return card;
+}
+
+void Player:: printCurrentCards(){
+    for(int i = 0; i < hand.size(); i++){
+        hand[i].printCard();
+        cout << "  ";
+    }
+}

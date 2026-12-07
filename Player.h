@@ -3,8 +3,8 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
 #include "Card.h"
-#include "Hand.h"
 
 using namespace std;
 
@@ -17,15 +17,14 @@ using namespace std;
 class Player {
     private:
         string name;
-        int cardCount = 0; // amount of cards a player has on it's hand
+        std:: vector<Card> hand;
 
     public:
         Player(string playerName);
-        Hand playerHand; // creates a set of cards for the player
         string getName();
-        int getcardCount();
-        void draw(); // draw a card from the draw pile
-        void play(); // takes a card from the hand and plays onto the discard pile 
+        void addCard(Card card);
+        Card discardCard(int index); // takes a card off the set of cards;index identifies the card taken
+        void printCurrentCards(); // prints all cards on a hand
 
 };
 

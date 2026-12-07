@@ -4,7 +4,6 @@
 #include <iostream>
 #include <string>
 #include "Card.h"
-#include "Hand.h"
 #include "Rules.h"
 #include "Player.h"
 #include "Pile.h"

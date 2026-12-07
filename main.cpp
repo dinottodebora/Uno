@@ -1,10 +1,13 @@
 #include <iostream>
 #include <string>
 #include "Card.h"
-#include "Hand.h"
 #include "Pile.h"
+#include "Player.h"
 #include <string>
 #include <vector>
+#include <cstdlib>
+#include <ctime>
+
 using namespace std;
 
 // Beginning
@@ -34,6 +37,9 @@ using namespace std;
 //     Deck card moves to player's hand and player can play the card or end turn
 
 int main(){
+    
+    srand(static_cast<unsigned int>(time(nullptr)));
+
     Card card1("5","Yellow");
     Card card2("+4","Blue");
     Card card3("!","Red");
@@ -44,17 +50,6 @@ int main(){
     card3.printCard();
     cout << endl;
 
-    vector<Card> allCards ; ///creating a vector first before creating an object of the type Hand.
-    Hand myCards(allCards);
-    myCards.addCard(card1);
-    myCards.addCard(card2);
-    myCards.addCard(card3);
-    
-    cout << "This is the hand: " << endl;
-    myCards.printCurrentCards();
-
-    cout << endl;
-
 
     cout << "This is the pile: " << endl;
     vector<Card> f;
@@ -62,6 +57,27 @@ int main(){
     Pile fullPile(f);
     fullPile.createPile();
     fullPile.printPile();
+    cout << endl;
+    cout << "This is the shuffle pile.\n";
+    fullPile.shufflePile();
+    fullPile.printPile();
+    cout << endl;
+    cout << "This is the shuffle pile again.\n";
+    fullPile.shufflePile();
+    fullPile.printPile();
+
+    Player player1("player1");
+    Player player2("player2");
+
+    for(int i = 0; i < 7; i++){
+        player1.addCard(fullPile.popCard());
+        player2.addCard(fullPile.popCard());
+    }
+
+    cout << "Plaer 1 cards." << endl;
+    player1.printCurrentCards();
+    cout << "Plaer 2 cards.\n";
+    player2.printCurrentCards();
 
     // Beginning
     // Player 1 has 7 cards

@@ -4,6 +4,7 @@
 #include "Card.h"
 #include <vector>
 
+
 // A pile is a set of cards. There are two piles in the game: discard and draw pile.
 // We will be treating piles as stacks
 // Cards face down, so players will only see a card's data if they draw one from a pile or if the opponent discard one 
@@ -18,15 +19,17 @@ enum class Color{Blue, Green, Red, Yellow};
 class Pile {
     private:
         vector<Card> pile; // a collection of cards that belongs to the deck
+        int randomNumber(int min,int max);
     
     public:
         Pile(vector<Card> pile);
-        vector<Card> getPile(); // acess the pile
+        bool isEmpty();
         string colorToString(Color c);
         void createPile(); // adds cards to pile
         void printPile();
         void shufflePile(); // shuffle cards every game or when needed
-        void dealPile(); // hand out cards to the players at the beggining of the game
+        Card popCard(); // pop a card from the top of the pile (like a stack)
+     
 };
 
 #endif
